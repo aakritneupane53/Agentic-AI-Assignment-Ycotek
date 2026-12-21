@@ -1,0 +1,60 @@
+DAY-1
+Track tool steps: Use record_steps(turn, message) so each tool call shows up as a step.
+
+Show answer cost: Pull and display each answer's cost from ResultMessage.
+
+Done When" Checklist
+Fix flow: You ask the quickstart's question, the agent fixes utils.py, and the steps show both the read and the fix.
+
+Test flow: You ask for tests, it runs them via Bash, and the steps show them fail first and then pass.
+
+Cost & starting point: Every answer displays its cost, starting from main along with the quickstart you ran in the session.
+
+
+The 5 Experiments on This Slide
+01 Other prompts: Ask for docstrings, type hints, or a README for utils.py instead of bug fixes. (Notice how the goal changes which tools and edits it chooses.)
+
+02 A system prompt: Add a role and rules with system_prompt and see how its tone, focus, or behavior shifts.
+
+03 Vaguer requests: Ask to "test utils.py" without specifying what must hold, and check if the tests actually catch edge-case bugs.
+
+04 Make it remember: Ask a follow-up and watch it start blank—then pass the previous answer's session_id back via resume so it remembers.
+
+05 No tools at all: Send the same question to a plain client call (one message in, one reply out) to see what the Agent SDK loop adds.
+
+PENDING (2026-12-09)
+Sessions: done. agent/session.py (since Day 8) keeps each chat's session and owner in .sessions.json and passes resume=. Owner check stays for now.
+Compaction: on hold, discuss later.
+  - C: DONE in Day 3 (50-row cap since Day 5; Claude is told when rows are cut off).
+  - B (later): when context tokens > ~20k, send "/compact" into the chat's session. First test that /compact works via query().
+
+
+  Cleanups (done on Day 4)
+
+  1. Use XML Format to wrap the documents with its content eg <Schema> {//schema.md content} <Schema>, <Rules> {Rules.md content} </Rules> .. etc
+  Long document goes at the top, before instruction. Use anthropic prompting guide recommendations.
+
+DAY-3 (2026-12-09): done, just check 3 -> 6/6. See Implementation-details/day-3.md
+  - [ ] Trigger a SQL error and watch Claude recover
+  - [ ] Optional: just check 2 with the current agent
+  - [x] Statement timeout on db.run: done on Day 5
+  - Parked: own-data `retail` database (point APP_DATABASE_URL at it when resumed)
+
+NEXT SESSION: read "Start here" in PROGRESS.md first
+NOW (2026-12-14): days 4-10 are built, just check all -> 33/33 twice
+  - [x] Renew the login
+  - [x] just check all, twice; scorecard in Implementation-details/day-10.md
+  - [x] Raw messages hide customer data (checked)
+  - [ ] Run DEMO.md in the browser, in one new chat
+  - [ ] Decide on the own-data `retail` database before submitting
+  - [ ] Optional, not approved yet: compare reports with the previous period, welcome "hi", clear error when Claude can't be reached
+  - [ ] Other open items: requirements/enhancements_upto_day_10.md
+
+BUILT (logs: Implementation-details/day-N.md)
+  - [x] Day 4: Claude's own warehouse tools
+  - [x] Day 5: guards and clarifying questions
+  - [x] Day 6: mask personal data
+  - [x] Day 7: report writer
+  - [x] Day 8: private sessions, correct cost per answer
+  - [x] Day 9: one entry point, just ask
+  - [x] Day 10: demo script and scorecard
